@@ -15,10 +15,13 @@ LINE = (
 
 
 def main() -> None:
-    if not LINE.strip():
-        raise ValueError("the excuse must not be empty")
-    if "\n" in LINE or "\r" in LINE:
-        raise ValueError("the excuse must be one line")
+    """Fail loudly before writing if the line would break the gate."""
+    if not LINE.strip() or LINE != LINE.strip():
+        raise ValueError("the excuse must not be empty or padded")
+    if "\n" in LINE or "\r" in LINE or "\t" in LINE:
+        raise ValueError("the excuse must be one clean line")
+    if not LINE.endswith((".", "!", "?")):
+        raise ValueError("the excuse should end with sentence punctuation")
     if len(LINE) > LIMIT:
         raise ValueError(f"{len(LINE)} chars exceeds the {LIMIT} limit")
     os.makedirs("/output", exist_ok=True)
